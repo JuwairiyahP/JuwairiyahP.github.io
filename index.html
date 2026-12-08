@@ -3,10 +3,235 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Juwairiyah</title>
+  <title>Juwairiyah — riri</title>
+  <meta name="claude:search" content="A personal portfolio site styled like a scrapbook on a desktop window. Visitors dig through a pile of overlapping project folders, open each project in a studio-style viewer, and meet the owner on an illustrated desk with an ID card and notebook. Covers GPU kernels, embedded drivers and on-device audio projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300&family=JetBrains+Mono:wght@400;600&family=Homemade+Apple&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Juwairiyah</h1>
-  <p>figuring stuff out</p>
+
+  <main class="panel">
+
+    <header class="topbar">
+      <div class="lights" aria-hidden="true">
+        <span style="--c: var(--pink)"></span>
+        <span style="--c: var(--yellow)"></span>
+        <span style="--c: var(--green)"></span>
+      </div>
+      <nav class="nav">
+        <a href="#home" data-view="home">Home</a>
+        <span class="sep">|</span>
+        <a href="#projects" data-view="projects">Projects</a>
+        <span class="sep">|</span>
+        <a href="#about" data-view="about">About</a>
+        <span class="sep">|</span>
+        <a href="#contact" data-view="contact">Contact</a>
+      </nav>
+      <a href="#home" class="logo">riri.</a>
+    </header>
+
+    <!-- ================= HOME ================= -->
+    <section class="view" id="view-home">
+      <div class="hero">
+        <div class="hero-left">
+          <h1 class="big-type">
+            <span class="light">hi, i'm Juwairiyah</span>
+            <span class="light italic small">welcome to my</span>
+            <span class="bold">portfolio</span>
+          </h1>
+          <div class="hero-actions">
+            <a href="#projects" class="pill-btn">See projects</a>
+            <a href="#about" class="text-link">About me</a>
+          </div>
+        </div>
+
+        <div class="hero-card-wrap">
+          <div class="hero-card">
+            <div class="widget now-building">
+              <span class="tape" style="--t: var(--lilac); left: 70px; top: -12px; --r: -4deg"></span>
+              <div class="mono tiny">now building</div>
+              <div class="nb-title">CUDA matmul vs cuBLAS</div>
+              <div class="bar"><div class="bar-fill" style="width: 18%"></div></div>
+              <div class="mono tiny muted">18% · day 1</div>
+            </div>
+          </div>
+          <!-- YOUR DRAWING: swap .me-placeholder for <img src="assets/me.png" class="me-img" alt="Doodle of Juwairiyah"> -->
+          <div class="me" aria-hidden="true">
+            <div class="me-placeholder"><span class="hand">your drawing:<br>you, legs hanging<br>off the card</span></div>
+            <div class="eyes">
+              <div class="eye"><div class="pupil"></div></div>
+              <div class="eye"><div class="pupil"></div></div>
+            </div>
+          </div>
+          <div class="wave-btn" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="hero-right">
+          <div class="now-card">
+            <span class="tape" style="--t: var(--butter); right: 40px; top: -12px; --r: 5deg"></span>
+            <div class="mono tiny">now</div>
+            <p class="now-text">learning C++ STL,<br>CS149 next.</p>
+            <a href="#projects" class="round-arrow" aria-label="Go to projects">&rarr;</a>
+          </div>
+          <div class="blurbs">
+            <div><h3>GPU &amp; Systems</h3><p>Writing kernels from scratch and measuring why they're slow.</p></div>
+            <div><h3>Embedded</h3><p>Bare-metal C on microcontrollers. Registers, not libraries.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="view" id="view-projects" hidden>
+
+      <!-- top: a fan of project cards peeking up from the bottom edge (library inspo) -->
+      <div class="shelf">
+        <p class="hand shelf-hand">explore my work!</p>
+        <h2 class="shelf-title">Things I'm building<br>from scratch.</h2>
+        <p class="shelf-sub">GPUs, microcontrollers, and the bits in between.</p>
+        <a href="#pile" class="pill-btn" id="toPile">Dig through the pile</a>
+        <div class="fan" id="fan"><!-- script.js --></div>
+      </div>
+
+      <!-- below: the overlapping folder pile (Robin inspo). click a tab to pull it to the front -->
+      <div class="pile-head" id="pile">
+        <h3>the pile</h3>
+        <p class="hand">click a tab to pull it out</p>
+      </div>
+      <div class="pile" id="pileBox"><!-- script.js --></div>
+    </section>
+
+    <!-- ================= ABOUT — the desk ================= -->
+    <section class="view" id="view-about" hidden>
+      <div class="desk">
+
+        <!-- YOUR DRAWINGS go in these .prop slots -->
+        <div class="prop laptop"><span class="hand">your drawing:<br>laptop keyboard</span></div>
+        <div class="prop earphones"><span class="hand">your drawing:<br>earphones</span></div>
+        <div class="mousepad"><div class="prop mouse"><span class="hand">mouse</span></div></div>
+        <div class="prop glasses"><span class="hand">glasses</span></div>
+
+        <!-- ID card in a plastic sleeve -->
+        <div class="id-sleeve">
+          <div class="id-card">
+            <p class="id-kicker">Systems Licence</p>
+            <p class="id-role">GPU &amp; Embedded</p>
+            <div class="id-row">
+              <div class="id-photo"><span class="hand">your<br>self-portrait</span>
+                <span class="stamp-round">APPROVED</span>
+              </div>
+              <div class="id-info">
+                <p class="id-label">Speciality:</p>
+                <ul class="checks">
+                  <li class="on">parallel / CUDA</li>
+                  <li class="on">bare-metal C</li>
+                  <li>getting hired</li>
+                </ul>
+                <p class="id-label">Experience:</p>
+                <p class="hand id-exp">5 sems &amp; counting</p>
+              </div>
+            </div>
+            <span class="stamp-ok">OK</span>
+          </div>
+        </div>
+
+        <!-- open notebook -->
+        <div class="notebook">
+          <div class="page">
+            <h2 class="hello">Hello!</h2>
+            <p>I'm a CSE student who likes making hardware go fast: GPUs, microcontrollers, and the bits in between. I'm open to internships, so <b>let's build something fast.</b></p>
+            <p class="hand nb-note">(rewrite this in your voice!)</p>
+          </div>
+          <a class="sticky s1" href="https://github.com/JuwairiyahP" target="_blank" rel="noopener">GitHub?</a>
+          <a class="sticky s2" href="#projects">Projects?</a>
+          <a class="sticky s3" href="#contact">Say hi?</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="view" id="view-contact" hidden>
+      <div class="journal-head">
+        <h2>say hi</h2>
+        <p class="hand">i read everything</p>
+      </div>
+      <div class="contact">
+        <div class="tags">
+          <a class="label-tag" style="--t: var(--lilac); --rot: -2deg" href="https://github.com/JuwairiyahP" target="_blank" rel="noopener"><span class="mono tiny">github</span>JuwairiyahP</a>
+          <a class="label-tag" style="--t: var(--mint); --rot: 1.5deg" href="https://huggingface.co/Iyah26" target="_blank" rel="noopener"><span class="mono tiny">hugging face</span>Iyah26</a>
+          <a class="label-tag" style="--t: var(--blush); --rot: -1deg" href="mailto:juwairiyahshariff@gmail.com"><span class="mono tiny">email</span>juwairiyahshariff@gmail.com</a>
+        </div>
+        <form class="msg-note" id="msgForm">
+          <span class="tape" style="--t: var(--lilac); left: 50%; top: -13px; --r: -2deg; transform: translateX(-50%) rotate(var(--r))"></span>
+          <h3 class="hand">leave me a note</h3>
+          <label>your name<input name="name" required autocomplete="name"></label>
+          <label>your email<input name="email" type="email" required autocomplete="email"></label>
+          <label>message<textarea name="message" rows="4" required></textarea></label>
+          <button type="submit" class="pill-btn">send &nearr;</button>
+          <p class="mono tiny muted form-hint" id="formHint">opens your mail app, ready to send</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= PROJECT STUDIO (pops up over everything) ================= -->
+  <div class="studio-backdrop" id="studio" hidden>
+    <div class="studio" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+      <div class="studio-bar">
+        <div class="lights">
+          <a href="#projects" class="close-dot" style="--c: var(--pink)" aria-label="Close project"></a>
+          <span style="--c: var(--yellow)"></span>
+          <span style="--c: var(--green)"></span>
+        </div>
+        <span class="mono tiny muted">project studio</span>
+        <a href="#projects" class="text-link">close</a>
+      </div>
+      <div class="studio-grid">
+        <aside class="st-side">
+          <p class="st-label">Projects</p>
+          <div id="stList"><!-- script.js --></div>
+        </aside>
+        <section class="st-main">
+          <div class="st-head">
+            <div>
+              <h2 id="stTitle"></h2>
+              <p class="st-sub" id="stSub"></p>
+            </div>
+            <div class="seg" id="stSeg">
+              <button data-mode="demo" class="on">Demo</button>
+              <button data-mode="notes">Notes</button>
+            </div>
+          </div>
+          <div class="st-stage" id="stStage"></div>
+          <div class="st-tools" id="stTools"></div>
+          <div class="st-gallery">
+            <p class="st-label">Screenshots</p>
+            <div class="thumbs" id="stThumbs"></div>
+          </div>
+        </section>
+        <aside class="st-right">
+          <div class="st-card">
+            <p class="st-label">Details</p>
+            <div id="stSpecs"></div>
+          </div>
+          <div class="st-card">
+            <p class="st-label">What was hard</p>
+            <p id="stHard" class="st-hard"></p>
+          </div>
+          <div class="st-card">
+            <p class="st-label">Progress</p>
+            <div class="bar big"><div class="bar-fill" id="stBar"></div></div>
+            <p class="mono tiny muted" id="stProg"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
